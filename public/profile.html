@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Grandma's Pickles</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="container header__inner">
+            <a href="/" class="logo">Grandma's Pickles</a>
+            <nav class="nav">
+                <ul class="nav__list">
+                    <li><a href="/" class="nav__link">Home</a></li>
+                    <li><a href="#" class="nav__link" onclick="logout()">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container section">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+            <h2 class="section__title" style="margin-bottom: 0;">My Profile</h2>
+            <div id="admin-link-container"></div>
+        </div>
+
+        <div class="profile-info"
+            style="background: var(--white); padding: 20px; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 30px;">
+            <h3>Account Details</h3>
+            <p><strong>Name:</strong> <span id="user-name"></span></p>
+            <p><strong>Email:</strong> <span id="user-email"></span></p>
+            <p><strong>Phone:</strong> <span id="user-phone"></span></p>
+        </div>
+
+        <h3>Order History</h3>
+        <div id="order-history" style="margin-top: 20px;">
+            <p>Loading orders...</p>
+        </div>
+    </div>
+
+    <script>
+        const user = JSON.parse(localStorage.getItem('user'));
+        const token = localStorage.getItem('token');
+
+        if (!user) {
+            window.location.href = '/login.html';
+        }
+
+        // Render User Info
+        document.getElementById('user-name').textContent = user.name;
+        document.getElementById('user-email').textContent = user.email;
+        document.getElementById('user-phone').textContent = user.phone || 'N/A';
+
+        // Show Admin Link if Admin
+        if (user.role === 'admin') {
+            document.getElementById('admin-link-container').innerHTML = `
+                <a href="/admin.html" class="btn btn--secondary">Go to Admin Dashboard</a>
+            `;
+        }
+
+        // Fetch Orders
+        async function fetchOrders() {
+            try {
+                const res = await fetch('/api/orders/my-orders', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const orders = await res.json();
+
+                const container = document.getElementById('order-history');
+                if (orders.length === 0) {
+                    container.innerHTML = '<p>No orders found.</p>';
+                    return;
+                }
+
+                container.innerHTML = orders.map(order => `
+                    <div style="background: var(--white); padding: 15px; margin-bottom: 15px; border-radius: var(--radius); border: 1px solid #ddd;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <strong>Order #${order.id}</strong>
+                            <span style="color: ${getStatusColor(order.status)}">${order.status}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; color: var(--gray-dark);">
+                            <span>${new Date(order.created_at).toLocaleDateString()}</span>
+                            <span>₹${order.total_amount}</span>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (err) {
+                console.error(err);
+                document.getElementById('order-history').innerHTML = '<p>Error loading orders.</p>';
+            }
+        }
+
+        function getStatusColor(status) {
+            switch (status) {
+                case 'Pending': return 'orange';
+                case 'Delivered': return 'green';
+                case 'Cancelled': return 'red';
+                default: return 'blue';
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('user');
+            localStorage.removeItem('token');
+            window.location.href = '/';
+        }
+
+        fetchOrders();
+    </script>
+</body>
+
+</html>

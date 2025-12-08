@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Grandma's Pickles</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="container header__inner">
+            <a href="/" class="logo">Grandma's Pickles</a>
+        </div>
+    </header>
+
+    <div class="container section">
+        <h2 class="section__title">Checkout</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+            <!-- Shipping Info -->
+            <div>
+                <h3>Shipping Address</h3>
+                <form id="checkout-form" style="margin-top: 20px;">
+                    <div class="form-group">
+                        <label class="form-label">Address</label>
+                        <textarea id="address" class="form-input" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Payment Method</label>
+                        <select id="payment-method" class="form-input">
+                            <option value="Razorpay">Razorpay (Test)</option>
+                            <option value="COD">Cash on Delivery</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Place Order</button>
+                </form>
+            </div>
+
+            <!-- Order Summary -->
+            <div
+                style="background: var(--white); padding: 20px; border-radius: var(--radius); box-shadow: var(--shadow); height: fit-content;">
+                <h3>Order Summary</h3>
+                <div id="order-items" style="margin: 20px 0;">
+                    <!-- Items injected via JS -->
+                </div>
+                <div
+                    style="border-top: 1px solid #ddd; padding-top: 15px; display: flex; justify-content: space-between; font-weight: bold; font-size: 1.2rem;">
+                    <span>Total</span>
+                    <span id="order-total">₹0.00</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const user = JSON.parse(localStorage.getItem('user'));
+        const token = localStorage.getItem('token');
+
+        if (!user || cart.length === 0) {
+            window.location.href = '/';
+        }
+
+        // Pre-fill address
+        document.getElementById('address').value = user.address || '';
+
+        // Render Summary
+        const orderItemsEl = document.getElementById('order-items');
+        const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        document.getElementById('order-total').textContent = `₹${total.toFixed(2)}`;
+
+        orderItemsEl.innerHTML = cart.map(item => `
+            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                <span>${item.title} x ${item.quantity}</span>
+                <span>₹${(item.price * item.quantity).toFixed(2)}</span>
+            </div>
+        `).join('');
+
+        // Handle Submit
+        document.getElementById('checkout-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const address = document.getElementById('address').value;
+            const paymentMethod = document.getElementById('payment-method').value;
+
+            const orderData = {
+                items: cart,
+                shipping_address: address,
+                payment_method: paymentMethod,
+                total_amount: total
+            };
+
+            try {
+                const res = await fetch('/api/orders/checkout', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(orderData)
+                });
+                const data = await res.json();
+
+                if (res.ok) {
+                    alert('Order placed successfully! Order ID: ' + data.orderId);
+                    localStorage.removeItem('cart');
+                    window.location.href = '/';
+                } else {
+                    alert(data.error || 'Checkout failed');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Checkout failed');
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grandma's Pickles | Authentic Homemade Foods</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header__inner">
+            <a href="/" class="logo">Grandma's Pickles</a>
+            <nav class="nav">
+                <ul class="nav__list" id="auth-links">
+                    <!-- Injected via JS -->
+                </ul>
+            </nav>
+            <div class="cart-icon">
+                🛒 <span class="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Slider -->
+    <section class="hero-slider">
+        <div class="slide active"
+            style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1597362925123-77861d3fbac7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');">
+            <div class="container slide__content">
+                <h1 class="hero__title">Authentic Hand-made Pickles</h1>
+                <p class="hero__subtitle">Small-batch, preservative-free, delivered to your door.</p>
+                <a href="#products" class="btn">Shop Now</a>
+            </div>
+        </div>
+        <div class="slide"
+            style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1626132647523-66f5bf380027?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');">
+            <div class="container slide__content">
+                <h1 class="hero__title">Premium Ingredients</h1>
+                <p class="hero__subtitle">Made with the finest spices and freshest produce.</p>
+                <a href="#products" class="btn">View Collection</a>
+            </div>
+        </div>
+        <div class="slide"
+            style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');">
+            <div class="container slide__content">
+                <h1 class="hero__title">Taste of Tradition</h1>
+                <p class="hero__subtitle">Recipes passed down through generations.</p>
+                <a href="#products" class="btn">Order Today</a>
+            </div>
+        </div>
+
+        <div class="slider-controls">
+            <button class="slider-btn prev" onclick="changeSlide(-1)">&#10094;</button>
+            <button class="slider-btn next" onclick="changeSlide(1)">&#10095;</button>
+        </div>
+        <div class="slider-dots">
+            <span class="dot active" onclick="goToSlide(0)"></span>
+            <span class="dot" onclick="goToSlide(1)"></span>
+            <span class="dot" onclick="goToSlide(2)"></span>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section container">
+        <h2 class="section__title">Our Collections</h2>
+        <div class="categories-grid">
+            <div class="category-card">
+                <h3>Traditional Pickles</h3>
+                <p>Traditional recipes</p>
+            </div>
+            <div class="category-card">
+                <h3>Non-Veg Pickles</h3>
+                <p>Spicy & Tangy</p>
+            </div>
+            <div class="category-card">
+                <h3>Authentic Snacks</h3>
+                <p>Crispy & Delicious</p>
+            </div>
+            <div class="category-card">
+                <h3>Gift Packs</h3>
+                <p>Share the love</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products" class="section container">
+        <h2 class="section__title">Featured Products</h2>
+        <div class="products-grid">
+            <!-- Products injected via JS -->
+            <p>Loading products...</p>
+        </div>
+    </section>
+
+    <!-- About Us -->
+    <section id="about" class="section container">
+        <div class="about-content">
+            <div class="about-image">
+                <img src="/images/about.png" alt="Our Kitchen">
+            </div>
+            <div class="about-text">
+                <h2 class="section__title" style="text-align: left;">Our Story</h2>
+                <p>Grandma's Pickles started in a small kitchen with a big dream: to share the authentic taste of
+                    traditional homemade pickles with the world.</p>
+                <p>We use only the freshest, locally sourced ingredients and age-old recipes passed down through
+                    generations. No preservatives, just pure love and flavor.</p>
+                <a href="#products" class="btn btn--secondary">Taste the Difference</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" class="section container"
+        style="background-color: var(--gray-light); border-radius: var(--radius);">
+        <h2 class="section__title">Customer Love</h2>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="review-text">"Absolutely the best pickles I've ever tasted! Reminds me of my grandmother's
+                    cooking."</p>
+                <p class="review-author">- Sarah Jenkins</p>
+            </div>
+            <div class="review-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="review-text">"The spicy mango pickle is to die for. Perfect balance of heat and tang."</p>
+                <p class="review-author">- Rahul Sharma</p>
+            </div>
+            <div class="review-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="review-text">"Fast delivery and amazing packaging. Will definitely order again!"</p>
+                <p class="review-author">- Priya Patel</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: #333; color: #fff; padding: 40px 0; text-align: center; margin-top: 40px;">
+        <div class="container">
+            <p>&copy; 2024 Grandma's Pickles. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <span class="close-cart" style="cursor: pointer; font-size: 1.5rem;">&times;</span>
+        </div>
+        <div class="cart-items">
+            <!-- Items injected via JS -->
+            <p style="text-align: center; margin-top: 20px;">Your cart is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="cart-total-amount">₹0.00</span>
+            </div>
+            <button class="btn" style="width: 100%;" onclick="proceedToCheckout()">Checkout</button>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+
+</html>
